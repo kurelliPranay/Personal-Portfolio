@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section>
+  <h2>Add Project</h2>
+
+  <form id="project-form">
+    <input type="text" id="title" placeholder="Project Title" required>
+
+    <textarea id="description" placeholder="Project Description"></textarea>
+
+    <input type="text" id="github" placeholder="GitHub Link">
+
+    <button type="submit">Add Project</button>
+  </form>
+</section>
+
+<script>
+const API_URL = "http://localhost:5000/api/projects";
+
+const form = document.getElementById("project-form");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const project = {
+    title: document.getElementById("title").value,
+    description: document.getElementById("description").value,
+    github: document.getElementById("github").value,
+  };
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(project),
+  });
+
+  const data = await response.json();
+
+  alert("Project Added Successfully");
+
+  form.reset();
+});
+</script>
+
+</body>
+</html>
